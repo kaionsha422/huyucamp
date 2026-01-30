@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>떠나자! 카이온샤🌊, 겨울합숙 ❄️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+        
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #f0f4f8;
+            color: #1a202c;
+            overflow-x: hidden;
+        }
+
+        /* 눈 내리는 효과 */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            z-index: 50;
+            color: white;
+            opacity: 0.8;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #60a5fa 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 3D 텍스트 효과 */
+        .title-3d {
+            text-shadow: 
+                0 1px 0 #ccc, 
+                0 2px 0 #c9c9c9, 
+                0 3px 0 #bbb, 
+                0 4px 0 #b9b9b9, 
+                0 5px 0 #aaa, 
+                0 6px 1px rgba(0,0,0,.1), 
+                0 0 5px rgba(0,0,0,.1), 
+                0 1px 3px rgba(0,0,0,.3), 
+                0 3px 5px rgba(0,0,0,.2), 
+                0 5px 10px rgba(0,0,0,.25), 
+                0 10px 10px rgba(0,0,0,.2), 
+                0 20px 20px rgba(0,0,0,.15);
+        }
+
+        /* 반짝이는 효과 */
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        .sparkle-icon {
+            animation: sparkle 2s infinite;
+        }
+
+        /* 카드 호버 효과 (3D 틸트 느낌) */
+        .hover-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-card:hover {
+            transform: translateY(-5px) rotateX(2deg) rotateY(2deg);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #3b82f6, #60a5fa, #93c5fd);
+            z-index: 0;
+        }
+
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- 눈 내리는 배경 스크립트 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const snowContainer = document.body;
+            const createSnowflake = () => {
+                const snowflake = document.createElement('div');
+                snowflake.classList.add('snowflake');
+                snowflake.innerHTML = '❄';
+                snowflake.style.left = Math.random() * 100 + 'vw';
+                snowflake.style.fontSize = Math.random() * 10 + 10 + 'px';
+                snowflake.style.animationDuration = Math.random() * 3 + 2 + 's';
+                snowflake.style.opacity = Math.random();
+                snowContainer.appendChild(snowflake);
+
+                setTimeout(() => {
+                    snowflake.remove();
+                }, 5000);
+            };
+            setInterval(createSnowflake, 100);
+        });
+    </script>
+
+    <!-- Hero Section -->
+    <!-- max-h-[650px] 제거 및 min-h-screen 적용, pb-20 추가로 하단 여백 확보 -->
+    <header class="hero-bg relative min-h-screen flex items-center justify-center text-white pb-20">
+        <!-- 배경 장식 -->
+        <div class="absolute top-10 left-10 text-yellow-300 opacity-50 animate-pulse text-4xl">✨</div>
+        <div class="absolute bottom-20 right-10 text-yellow-300 opacity-50 animate-pulse text-6xl" style="animation-delay: 1s;">✨</div>
+        <div class="absolute top-1/2 left-5 text-white opacity-30 text-2xl rotate-45">❄️</div>
+        <div class="absolute top-1/3 right-1/4 text-white opacity-30 text-xl rotate-12">❄️</div>
+
+        <div class="relative z-20 text-center px-4 w-full max-w-4xl pt-10">
+            <span class="inline-block py-2 px-4 rounded-full bg-white/10 backdrop-blur-md text-sm font-bold mb-6 border border-white/40 shadow-[0_0_15px_rgba(255,255,255,0.5)]">
+                📅 2월 12일 - 13일 (1박 2일)
+            </span>
+            
+            <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight title-3d tracking-tight">
+                떠나자! 카이온샤🌊<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-white to-yellow-300">겨울합숙 ❄️</span>
+            </h1>
+            
+            <p class="text-xl md:text-2xl text-blue-100 mb-6 font-medium drop-shadow-md">
+                경성대 출발 🚌 <span class="mx-2 text-yellow-400">➜</span> 에덴벨리 리조트 ⛷️
+            </p>
+            
+            <!-- 주소 부분을 무학 협찬 문구로 변경 -->
+            <div class="mb-20 flex justify-center animate-pulse">
+                <p class="text-blue-50 text-lg md:text-xl font-semibold drop-shadow-lg">
+                    <span class="text-red-400 mr-1">❤️</span> 주식회사 <span class="text-yellow-300 font-bold">무학</span>과 함께합니다
+                </p>
+            </div>
+            
+            <a href="#apply" class="group relative inline-flex items-center justify-center px-8 py-4 font-bold text-blue-900 transition-all duration-200 bg-yellow-400 font-lg rounded-full focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-400 hover:bg-yellow-300 hover:scale-105 shadow-[0_10px_20px_rgba(250,204,21,0.4)] overflow-hidden">
+                <span class="absolute inset-0 w-full h-full -mt-1 rounded-lg opacity-30 bg-gradient-to-b from-transparent via-transparent to-black"></span>
+                <span class="relative flex items-center">
+                    지금 바로 신청하기 <i class="fas fa-rocket ml-2 group-hover:animate-bounce"></i>
+                </span>
+            </a>
+            
+            <div class="absolute bottom-8 left-0 right-0 animate-bounce">
+                <p class="text-sm opacity-90 mb-2 font-light">Scroll Down</p>
+                <i class="fas fa-chevron-down text-2xl text-yellow-300 drop-shadow-[0_0_5px_rgba(255,255,0,0.8)]"></i>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-4 -mt-24 relative z-30 pb-20">
+        
+        <!-- Summary Cards with 3D Hover -->
+        <div class="grid grid-cols-2 gap-4 mb-8">
+            <div class="glass-morphism p-6 rounded-3xl shadow-xl text-center hover-card border-t-4 border-blue-500">
+                <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 shadow-inner">
+                    <i class="fas fa-bus text-3xl text-blue-600"></i>
+                </div>
+                <h3 class="font-bold text-gray-800 text-lg">출발</h3>
+                <p class="text-2xl font-black text-blue-600 my-1">12:00</p>
+                <p class="text-sm text-gray-500 font-medium">2/12 (목) 경성대 집합</p>
+            </div>
+            <div class="glass-morphism p-6 rounded-3xl shadow-xl text-center hover-card border-t-4 border-indigo-500">
+                <div class="bg-indigo-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 shadow-inner">
+                    <i class="fas fa-home text-3xl text-indigo-600"></i>
+                </div>
+                <h3 class="font-bold text-gray-800 text-lg">도착</h3>
+                <p class="text-2xl font-black text-indigo-600 my-1">12:00</p>
+                <p class="text-sm text-gray-500 font-medium">2/13 (금) 경성대 해산</p>
+            </div>
+        </div>
+
+        <!-- Schedule -->
+        <section class="bg-white rounded-3xl shadow-xl p-8 mb-8 border border-gray-100">
+            <h2 class="text-2xl font-black mb-8 flex items-center text-blue-900">
+                <span class="bg-yellow-400 text-blue-900 rounded-lg p-2 mr-3 shadow-md">
+                    <i class="far fa-calendar-check"></i>
+                </span>
+                상세 일정표
+            </h2>
+
+            <div class="relative pl-8">
+                <div class="timeline-line"></div>
+
+                <!-- Day 1 -->
+                <div class="mb-10 relative z-10">
+                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 text-white text-sm font-bold px-4 py-1.5 rounded-full mb-6 inline-block shadow-lg transform -translate-x-2">
+                        Day 1 (2/12)
+                    </div>
+                    
+                    <div class="space-y-8 mt-2">
+                        <!-- Item -->
+                        <div class="relative hover:translate-x-2 transition duration-300">
+                            <div class="absolute -left-[43px] bg-white h-5 w-5 rounded-full border-4 border-blue-500 shadow-md"></div>
+                            <div class="flex flex-col sm:flex-row sm:items-center">
+                                <p class="font-black text-blue-600 w-24 text-lg">11:40</p>
+                                <div>
+                                    <p class="font-bold text-gray-800 text-lg">경성대 집합 & OT 📢</p>
+                                    <p class="text-gray-500 text-sm">인원 점검 및 탑승 준비</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Item -->
+                        <div class="relative hover:translate-x-2 transition duration-300">
+                            <div class="absolute -left-[43px] bg-white h-5 w-5 rounded-full border-4 border-blue-500 shadow-md"></div>
+                            <div class="flex flex-col sm:flex-row sm:items-center">
+                                <p class="font-black text-blue-600 w-24 text-lg">12:00</p>
+                                <div>
+                                    <p class="font-bold text-gray-800 text-lg">단체버스 출발 🚌</p>
+                                    <p class="text-gray-500 text-sm font-bold text-red-500">늦으면 버리고 갑니다 (진지)</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Item -->
+                        <div class="relative hover:translate-x-2 transition duration-300">
+                            <div class="absolute -left-[43px] bg-white h-5 w-5 rounded-full border-4 border-blue-500 shadow-md"></div>
+                            <div class="flex flex-col sm:flex-row sm:items-center">
+                                <p class="font-black text-blue-600 w-24 text-lg">13:00</p>
+                                <div>
+                                    <p class="font-bold text-gray-800 text-lg">리조트 도착 & 체크인 🏨</p>
+                                    <p class="text-gray-500 text-sm">짐 풀고 액티비티 준비!</p>
+                                </div>
+                            </div>
+                        </div>
+                         <!-- Item -->
+                         <div class="relative hover:translate-x-2 transition duration-300">
+                            <div class="absolute -left-[43px] bg-white h-5 w-5 rounded-full border-4 border-blue-500 shadow-md"></div>
+                            <div class="flex flex-col sm:flex-row sm:items-center">
+                                <p class="font-black text-blue-600 w-24 text-lg">13:30</p>
+                                <div>
+                                    <p class="font-bold text-gray-800 text-lg">선택 액티비티 진행 ⛷️</p>
+                                    <p class="text-gray-500 text-sm">스키/보드/눈썰매/휴식 (~17:30)</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Item -->
+                        <div class="relative hover:translate-x-2 transition duration-300">
+                            <div class="absolute -left-[43px] bg-white h-5 w-5 rounded-full border-4 border-indigo-600 shadow-md"></div>
+                            <div class="flex flex-col sm:flex-row sm:items-center">
+                                <p class="font-black text-indigo-600 w-24 text-lg">18:00</p>
+                                <div>
+                                    <p class="font-bold text-gray-800 text-lg">저녁 & 자유시간 🍖</p>
+                                    <p class="text-gray-500 text-sm">온천, 노래방, 오락실 풀코스</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Item -->
+                        <div class="relative hover:translate-x-2 transition duration-300">
+                            <div class="absolute -left-[43px] bg-white h-5 w-5 rounded-full border-4 border-indigo-600 shadow-md"></div>
+                            <div class="flex flex-col sm:flex-row sm:items-center">
+                                <p class="font-black text-indigo-600 w-24 text-lg">20:30</p>
+                                <div>
+                                    <p class="font-bold text-gray-800 text-lg">레크레이션 타임 🎉</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Item -->
+                        <div class="relative hover:translate-x-2 transition duration-300">
+                            <div class="absolute -left-[43px] bg-white h-5 w-5 rounded-full border-4 border-indigo-600 shadow-md"></div>
+                            <div class="flex flex-col sm:flex-row sm:items-center">
+                                <p class="font-black text-indigo-600 w-24 text-lg">22:00</p>
+                                <div>
+                                    <p class="font-bold text-gray-800 text-lg">술자리 ON 🍻</p>
+                                    <p class="text-gray-500 text-sm"><span class="font-bold text-blue-600">무학</span>과 함께하는 뜨거운 밤! (달려! 🏃💨)</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Item -->
+                        <div class="relative hover:translate-x-2 transition duration-300">
+                            <div class="absolute -left-[43px] bg-white h-5 w-5 rounded-full border-4 border-gray-800 shadow-md"></div>
+                            <div class="flex flex-col sm:flex-row sm:items-center">
+                                <p class="font-black text-gray-800 w-24 text-lg">03:00</p>
+                                <div>
+                                    <p class="font-bold text-gray-800 text-lg">강제 취침 😴</p>
+                                    <p class="text-gray-500 text-sm font-bold text-red-500">🚨 수련회 조교 빙의! 카게온샤 순찰 예정</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 2 -->
+                <div class="relative z-10">
+                    <div class="bg-gradient-to-r from-yellow-500 to-yellow-600 text-white text-sm font-bold px-4 py-1.5 rounded-full mb-6 inline-block shadow-lg transform -translate-x-2">
+                        Day 2 (2/13)
+                    </div>
+                    
+                    <div class="space-y-8 mt-2">
+                        <!-- Item (New) -->
+                        <div class="relative hover:translate-x-2 transition duration-300">
+                            <div class="absolute -left-[43px] bg-white h-5 w-5 rounded-full border-4 border-yellow-500 shadow-md"></div>
+                            <div class="flex flex-col sm:flex-row sm:items-center">
+                                <p class="font-black text-gray-800 w-24 text-lg">10:00</p>
+                                <div>
+                                    <p class="font-bold text-gray-800 text-lg">전원 기상 및 뒷정리 🧹</p>
+                                    <p class="text-gray-500 text-sm">집에 가려면 일어나야 합니다...</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Item -->
+                        <div class="relative hover:translate-x-2 transition duration-300">
+                            <div class="absolute -left-[43px] bg-white h-5 w-5 rounded-full border-4 border-yellow-500 shadow-md"></div>
+                            <div class="flex flex-col sm:flex-row sm:items-center">
+                                <p class="font-black text-gray-800 w-24 text-lg">11:00</p>
+                                <div>
+                                    <p class="font-bold text-gray-800 text-lg">단체버스 출발 🚌</p>
+                                    <p class="text-gray-500 text-sm">경성대로 복귀!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sponsor: MUHAK Section (New) -->
+        <section class="mb-12 relative">
+            <div class="absolute inset-0 bg-gradient-to-r from-blue-50 to-indigo-50 transform -skew-y-3 rounded-3xl -z-10 shadow-lg"></div>
+            
+            <div class="text-center mb-8 pt-8">
+                <span class="inline-block py-1 px-3 rounded-full bg-blue-100 text-blue-600 text-xs font-bold mb-2">OFFICIAL SPONSOR</span>
+                <h2 class="text-3xl font-black text-gray-800">
+                    <span class="text-blue-600">무학</span>이 우리와 함께합니다!
+                </h2>
+                <p class="text-gray-500 mt-2 text-sm">90년 전통의 주류 명가, 무학에서 카이온샤를 위해 준비한 라인업</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 px-4 pb-8">
+                <!-- Product 1: Good Day -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden transform hover:-translate-y-2 transition duration-300 border border-blue-100 group">
+                    <div class="h-24 bg-cyan-100 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 w-16 h-16 bg-cyan-300 rounded-full opacity-50 blur-xl group-hover:scale-150 transition duration-500"></div>
+                        <span class="text-4xl">💧</span>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-black text-gray-800 mb-1">좋은데이</h3>
+                        <p class="text-xs text-cyan-600 font-bold mb-3">과당 ZERO, 부담 없는 깔끔함</p>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            72시간 산소 숙성으로 완성된 투명한 부드러움!<br>
+                            <span class="font-bold text-gray-800">"내일이 걱정된다면 이걸!"</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Product 2: Tok Soda -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden transform hover:-translate-y-2 transition duration-300 border border-yellow-100 group">
+                    <div class="h-24 bg-yellow-100 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute -left-4 -bottom-4 w-16 h-16 bg-yellow-300 rounded-full opacity-50 blur-xl group-hover:scale-150 transition duration-500"></div>
+                        <span class="text-4xl">🍍</span>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-black text-gray-800 mb-1">톡소다</h3>
+                        <p class="text-xs text-yellow-600 font-bold mb-3">상큼하게 터지는 스파클링</p>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            화이트 와인 베이스에 <span class="font-bold text-yellow-600">다양한 과일맛</span>이 톡톡!<br>
+                            <span class="font-bold text-gray-800">"취향껏 골라 마시는 재미"</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Product 3: Busan Galmaegi -->
+                <div class="bg-white rounded-2xl shadow-xl overflow-hidden transform hover:-translate-y-2 transition duration-300 border border-red-100 group">
+                    <div class="h-24 bg-red-100 flex items-center justify-center relative overflow-hidden">
+                        <div class="absolute right-1/2 top-0 w-16 h-16 bg-red-300 rounded-full opacity-50 blur-xl group-hover:scale-150 transition duration-500"></div>
+                        <span class="text-4xl">🌊</span>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="text-xl font-black text-gray-800 mb-1">부산갈매기 16 <span class="text-xs text-red-500 bg-red-100 px-1 rounded align-top">NEW</span></h3>
+                        <p class="text-xs text-red-600 font-bold mb-3">새로운 감각으로 즐기는 부산소주</p>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            더 부드러워진 16도! 헛개농축액으로 숙취 걱정 끝.<br>
+                            <span class="font-bold text-gray-800">"새롭게 즐기는 부산의 풍미!"</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Costs & Activities -->
+        <section class="mb-8 hover-card">
+            <div class="bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 rounded-3xl shadow-2xl p-8 text-white relative overflow-hidden border border-blue-700">
+                <!-- Background Decoration -->
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-yellow-400 rounded-full blur-3xl opacity-20"></div>
+                <div class="absolute bottom-10 left-10 w-20 h-20 bg-blue-400 rounded-full blur-2xl opacity-20"></div>
+
+                <h2 class="text-2xl font-black mb-2 relative z-10"><i class="fas fa-coins text-yellow-400 mr-2"></i> 참가비 안내</h2>
+                <p class="text-blue-200 mb-8 text-sm relative z-10">동아리 지원금(5,000원) 적용 완료! 💰</p>
+
+                <div class="flex flex-col md:flex-row md:items-baseline mb-8 border-b border-white/20 pb-8 relative z-10">
+                    <span class="text-5xl font-black text-yellow-400 text-shadow-sm">55,000원</span>
+                    <span class="ml-2 text-xl text-blue-200 font-bold">+ 선택 활동비 (택1)</span>
+                </div>
+
+                <div class="space-y-4 relative z-10">
+                    <!-- Option 1 -->
+                    <div class="group bg-white/10 hover:bg-white/20 p-4 rounded-2xl flex justify-between items-center backdrop-blur-md border border-white/10 transition duration-300">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 rounded-full bg-blue-500/30 flex items-center justify-center mr-4 group-hover:bg-yellow-400 group-hover:text-blue-900 transition-colors">
+                                <i class="fas fa-skiing"></i>
+                            </div>
+                            <span class="font-bold text-lg">스키/보드</span>
+                        </div>
+                        <span class="font-bold text-yellow-300 text-lg">+46,000원</span>
+                    </div>
+                    <!-- Option 2 -->
+                    <div class="group bg-white/10 hover:bg-white/20 p-4 rounded-2xl flex justify-between items-center backdrop-blur-md border border-white/10 transition duration-300">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 rounded-full bg-blue-500/30 flex items-center justify-center mr-4 group-hover:bg-yellow-400 group-hover:text-blue-900 transition-colors">
+                                <i class="fas fa-sleigh"></i>
+                            </div>
+                            <span class="font-bold text-lg">눈썰매</span>
+                        </div>
+                        <span class="font-bold text-yellow-300 text-lg">+13,000원</span>
+                    </div>
+                    <!-- Option 3 -->
+                    <div class="group bg-white/10 hover:bg-white/20 p-4 rounded-2xl flex justify-between items-center backdrop-blur-md border border-white/10 transition duration-300">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 rounded-full bg-blue-500/30 flex items-center justify-center mr-4 group-hover:bg-yellow-400 group-hover:text-blue-900 transition-colors">
+                                <i class="fas fa-bed"></i>
+                            </div>
+                            <span class="font-bold text-lg">숨쉬기 (숙소 휴식)</span>
+                        </div>
+                        <span class="font-bold text-yellow-300 text-lg">+0원</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Preparation Checklist (New) -->
+        <section class="mb-8">
+            <div class="bg-white rounded-3xl shadow-lg p-8 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-green-100 rounded-bl-full opacity-50 -mr-10 -mt-10"></div>
+                
+                <h2 class="text-2xl font-black mb-6 text-gray-800 flex items-center relative z-10">
+                    <span class="bg-green-100 text-green-600 rounded-lg p-2 mr-3 shadow-sm">
+                        <i class="fas fa-suitcase"></i>
+                    </span>
+                    준비물 체크리스트
+                </h2>
+                
+                <div class="grid md:grid-cols-2 gap-8 relative z-10">
+                    <!-- Essential Items -->
+                    <div class="bg-red-50/50 rounded-2xl p-5 border border-red-100">
+                        <h3 class="text-lg font-black text-red-500 mb-4 flex items-center border-b border-red-200 pb-2">
+                            <i class="fas fa-exclamation-circle mr-2"></i> 필수 지참
+                        </h3>
+                        <ul class="space-y-3 text-sm text-gray-700">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-red-400 mt-1 mr-2"></i>
+                                <span><strong class="text-gray-900">신분증</strong> (스키/보드 대여 시 필수!)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-red-400 mt-1 mr-2"></i>
+                                <span><strong class="text-gray-900">스키 장갑</strong> (렌탈 불포함, 손 시려요🥶)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-red-400 mt-1 mr-2"></i>
+                                <span>개인 세면 및 위생 용품</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-red-400 mt-1 mr-2"></i>
+                                <span><strong class="text-gray-900">두꺼운 양말 2켤레+</strong> (젖으면 답 없음)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-red-400 mt-1 mr-2"></i>
+                                <span>개인 상비약 (멀미약, 개인 복용약 등)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-red-400 mt-1 mr-2"></i>
+                                <span>속옷 및 잠옷 (편한 실내복)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-red-400 mt-1 mr-2"></i>
+                                <span><strong class="text-gray-900">최애 과자 1개</strong> (과자파티용🍪)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-red-400 mt-1 mr-2"></i>
+                                <span>약간의 현금</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Optional Items -->
+                    <div class="bg-blue-50/50 rounded-2xl p-5 border border-blue-100">
+                        <h3 class="text-lg font-black text-blue-500 mb-4 flex items-center border-b border-blue-200 pb-2">
+                            <i class="fas fa-lightbulb mr-2"></i> 선택 사항
+                        </h3>
+                        <ul class="space-y-3 text-sm text-gray-700">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-blue-300 mt-1 mr-2"></i>
+                                <span>개인 수건 (예민하신 분 추천)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-blue-300 mt-1 mr-2"></i>
+                                <span>보조 배터리 & 충전기 (콘센트 전쟁 대비)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-blue-300 mt-1 mr-2"></i>
+                                <span>헤어 드라이어</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-blue-300 mt-1 mr-2"></i>
+                                <span>멀티탭 (가져오면 영웅 등극🦸)</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bank Info -->
+        <section class="bg-gradient-to-r from-yellow-50 to-orange-50 border-2 border-yellow-200 rounded-3xl p-8 mb-8 text-center relative shadow-lg">
+            <h2 class="text-xl font-bold text-gray-800 mb-6 flex justify-center items-center">
+                <i class="fas fa-money-check-alt text-yellow-600 mr-2"></i> 입금 계좌 (2/6 까지)
+            </h2>
+            <div class="bg-[#FEE500] p-6 rounded-2xl border border-yellow-400 shadow-md mb-6 flex flex-col items-center justify-center transform transition hover:scale-105 duration-300">
+                <span class="font-bold text-gray-900 mb-2 text-lg flex items-center"><i class="fas fa-comment text-gray-800 mr-2"></i> 카카오뱅크</span>
+                <p class="text-3xl font-mono font-black text-gray-900 tracking-wider" id="account-number">7979-45-38264</p>
+                <p class="text-gray-800 mt-2 font-medium">예금주: 김*준</p>
+            </div>
+            <button onclick="copyAccount()" class="w-full bg-yellow-400 hover:bg-yellow-300 text-blue-900 font-bold py-4 px-6 rounded-xl transition duration-200 shadow-[0_4px_0_rgb(180,83,9)] hover:shadow-[0_2px_0_rgb(180,83,9)] hover:translate-y-[2px] active:shadow-none active:translate-y-[4px]">
+                <i class="far fa-copy mr-2"></i> 계좌번호 원터치 복사
+            </button>
+            <div id="copy-toast" class="hidden fixed bottom-10 left-1/2 transform -translate-x-1/2 bg-gray-800 text-white px-6 py-3 rounded-full shadow-2xl text-sm font-bold z-50 animate-bounce">
+                ✅ 계좌번호가 복사되었습니다!
+            </div>
+        </section>
+
+        <!-- Rules -->
+        <section class="bg-white rounded-3xl shadow-lg p-8 mb-8 border-l-8 border-red-500">
+            <h2 class="text-xl font-black mb-6 text-gray-800 flex items-center">
+                <i class="fas fa-bullhorn text-red-500 mr-3 text-2xl animate-pulse"></i> 중요 안내사항
+            </h2>
+            
+            <ul class="space-y-4 text-gray-700">
+                <li class="flex items-start bg-gray-50 p-3 rounded-lg">
+                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3 flex-shrink-0"></i>
+                    <span>원칙적으로 환불 불가 (단, 경조사/건강 이슈 시 <strong class="text-gray-900">숙소/교통비 제외 후 환불</strong>)</span>
+                </li>
+                <li class="flex items-start bg-gray-50 p-3 rounded-lg">
+                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3 flex-shrink-0"></i>
+                    <span>정확한 환불 금액은 13일 최종 정산 후 지급됩니다.</span>
+                </li>
+                <li class="flex items-start bg-gray-50 p-3 rounded-lg">
+                    <i class="fas fa-check-circle text-green-500 mt-1 mr-3 flex-shrink-0"></i>
+                    <span>모든 회비 내역은 <strong class="text-gray-900">모임통장</strong>으로 투명하게 공개됩니다.</span>
+                </li>
+            </ul>
+
+            <div class="mt-6 bg-red-50 border border-red-100 p-4 rounded-xl text-center">
+                <p class="font-black text-red-600 mb-1">☠️ 경고 ☠️</p>
+                <p class="text-red-500 text-sm">"얼마 띵가먹냐" 질문 시 바로 매달아버립니다. (진심 100%)</p>
+            </div>
+        </section>
+
+        <!-- Apply CTA -->
+        <section id="apply" class="text-center pb-8">
+            <div class="bg-gradient-to-r from-indigo-600 to-purple-600 rounded-3xl p-1 pb-10 shadow-2xl relative overflow-hidden">
+                 <!-- Shine Effect -->
+                 <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-12 translate-x-[-100%] animate-[shine_3s_infinite]"></div>
+                
+                <div class="bg-gray-900/10 backdrop-blur-sm p-8 rounded-t-3xl text-white">
+                    <h2 class="text-3xl font-black mb-6 text-shadow-sm">🚀 신청 방법</h2>
+                    
+                    <div class="bg-white/10 rounded-2xl p-6 border border-white/20 mb-6">
+                        <div class="flex items-center justify-center space-x-3 mb-4">
+                            <span class="bg-yellow-400 text-indigo-900 rounded-full w-8 h-8 flex items-center justify-center font-bold shadow-lg ring-2 ring-white/50">1</span>
+                            <span class="font-bold text-lg">참가 신청 버튼 클릭!</span>
+                        </div>
+                        <a href="https://invite.kakao.com/tc/zdwjhE57PR" target="_blank" class="block w-full bg-yellow-400 hover:bg-yellow-300 text-indigo-900 font-black py-5 rounded-xl shadow-[0_4px_0_rgb(180,83,9)] hover:shadow-[0_2px_0_rgb(180,83,9)] hover:translate-y-[2px] active:shadow-none active:translate-y-[4px] transition-all text-xl">
+                            <i class="fas fa-paper-plane mr-2"></i> 지금 바로 신청하기
+                        </a>
+                    </div>
+                    
+                    <div class="bg-indigo-800/50 rounded-2xl p-4 border border-indigo-400/30 flex flex-col items-center">
+                        <div class="flex items-center space-x-3 mb-1">
+                            <span class="bg-indigo-500 text-white rounded-full w-6 h-6 flex items-center justify-center font-bold text-sm">2</span>
+                            <span class="font-bold text-indigo-100">신청 확인 절차</span>
+                        </div>
+                        <p class="text-indigo-200 text-sm mb-4">
+                            신청 완료 후 반드시 <span class="text-yellow-300 font-bold border-b border-yellow-300">김잡초</span>에게 갠톡을 보내주세요!<br>
+                            (인원 누락 방지를 위함입니다 🙏)
+                        </p>
+                        <a href="https://open.kakao.com/o/scWANBHh" target="_blank" class="inline-block bg-yellow-400 hover:bg-yellow-300 text-indigo-900 font-bold py-3 px-6 rounded-xl shadow-md transition transform hover:scale-105 text-sm">
+                            <i class="fas fa-comment-dots mr-2"></i> 지금 바로 갠톡하기
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-gray-400 py-10 text-center text-sm">
+        <div class="flex justify-center space-x-4 mb-4 text-2xl">
+            <i class="fas fa-snowflake text-gray-600 hover:text-white transition"></i>
+            <i class="fas fa-mountain text-gray-600 hover:text-white transition"></i>
+            <i class="fas fa-beer text-gray-600 hover:text-white transition"></i>
+        </div>
+        <p class="font-bold text-gray-500">KAIONSHA Huyu Camp 2026</p>
+        <p class="mt-2 text-xs text-gray-600">문의: 회장 김잡초</p>
+    </footer>
+
+    <script>
+        function copyAccount() {
+            const accountNumber = "79794538264";
+            navigator.clipboard.writeText(accountNumber).then(() => {
+                showToast();
+            }).catch(err => {
+                const textArea = document.createElement("textarea");
+                textArea.value = accountNumber;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand("copy");
+                document.body.removeChild(textArea);
+                showToast();
+            });
+        }
+
+        function showToast() {
+            const toast = document.getElementById('copy-toast');
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3000);
+        }
+    </script>
+    <style>
+        @keyframes shine {
+            100% { transform: translateX(200%) skewX(12deg); }
+        }
+    </style>
+</body>
+</html>
